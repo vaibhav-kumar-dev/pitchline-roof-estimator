@@ -114,6 +114,22 @@ final class Rest {
 			wp_mail( $settings['notify_email'], 'New roof estimate: ' . $contact['name'] . ', ' . $range, $body );
 		}
 
+		// A copy for the homeowner, with the same lines they saw.
+		$lines = array();
+		foreach ( $estimate['lines'] as $line ) {
+			$lines[] = $line['label'] . ': ' . Leads::money( $line['amount'] );
+		}
+		$company = get_bloginfo( 'name' );
+		wp_mail(
+			$contact['email'],
+			'Your roof estimate from ' . $company . ': ' . $range,
+			implode( "\n", array_merge(
+				array( 'Hi ' . strtok( $contact['name'], ' ' ) . ',', '', 'Thanks for using our estimator. Here is the ballpark you saw:', '', $range, '' ),
+				$lines,
+				array( '', 'This is an estimate, not a quote. We will call you to book a free inspection and confirm the final price.', '', $company ),
+			) )
+		);
+
 		$url = $settings['webhook_url'];
 		if ( $url && 0 === strpos( $url, 'https://' ) ) {
 			wp_remote_post( $url, array(

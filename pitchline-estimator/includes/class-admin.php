@@ -13,6 +13,7 @@ final class Admin {
 
 	public static function boot() {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ), 9 );
+		add_action( 'admin_menu', array( __CLASS__, 'menu_after_leads' ), 11 );
 		add_action( 'admin_init', array( __CLASS__, 'settings' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'assets' ) );
 		add_filter( 'manage_' . Leads::TYPE . '_posts_columns', array( __CLASS__, 'columns' ) );
@@ -25,6 +26,10 @@ final class Admin {
 	public static function menu() {
 		add_menu_page( 'Pitchline', 'Pitchline', 'edit_posts', 'pitchline', array( __CLASS__, 'overview' ), 'dashicons-admin-home', 26 );
 		add_submenu_page( 'pitchline', 'Pitchline overview', 'Overview', 'edit_posts', 'pitchline', array( __CLASS__, 'overview' ) );
+	}
+
+	/** Runs after WordPress adds the Leads screen, so the menu reads Overview, Leads, Rates. */
+	public static function menu_after_leads() {
 		add_submenu_page( 'pitchline', 'Rates and alerts', 'Rates and alerts', 'manage_options', 'pitchline-rates', array( __CLASS__, 'rates_page' ) );
 	}
 
@@ -253,7 +258,8 @@ final class Admin {
 		$rates    = pitchline_rates();
 		$settings = pitchline_settings();
 		$num      = function ( $name, $value, $step = '0.01' ) {
-			printf( '<input type="number" min="0" step="%s" name="%s" value="%s" class="small-text pl-input">', esc_attr( $step ), esc_attr( $name ), esc_attr( $value ) );
+			$shown = '1' === $step ? (string) round( (float) $value ) : number_format( (float) $value, 2, '.', '' );
+			printf( '<input type="number" min="0" step="%s" name="%s" value="%s" class="small-text pl-input">', esc_attr( $step ), esc_attr( $name ), esc_attr( $shown ) );
 		};
 		?>
 		<div class="wrap pl-admin">
