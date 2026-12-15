@@ -108,7 +108,7 @@
 
 /* The ballpark panel */
 .pl-panel {
-  position: sticky; top: 24px; color: var(--pl-chalk); background-color: var(--pl-blue); border-radius: 14px; padding: 22px 22px 18px;
+  position: sticky; top: calc(24px + var(--wp-admin--admin-bar--height, 0px)); color: var(--pl-chalk); background-color: var(--pl-blue); border-radius: 14px; padding: 22px 22px 18px;
   background-image: linear-gradient(var(--pl-grid) 1px, transparent 1px), linear-gradient(90deg, var(--pl-grid) 1px, transparent 1px);
   background-size: 18px 18px; box-shadow: 0 18px 40px rgba(22, 61, 107, .25);
 }

@@ -141,6 +141,10 @@
       h("p", { class: "pl-hp", "aria-hidden": "true" }, [h("label", { text: "Website" }), h("input", { name: "website", tabindex: "-1", autocomplete: "off" })]),
     ].forEach(function (el) { form.appendChild(el); });
     var formMsg = h("p", { class: "pl-form-msg", role: "alert" });
+    form.addEventListener("input", function (e) {
+      var wrap = e.target.closest(".pl-field");
+      if (wrap && wrap.classList.contains("pl-bad")) { wrap.classList.remove("pl-bad"); wrap.querySelector(".pl-err").textContent = ""; }
+    });
     var submit = h("button", { type: "submit", class: "pl-send" }, ["Send me this estimate"]);
     form.appendChild(formMsg);
     form.appendChild(submit);
@@ -201,7 +205,7 @@
       var e = body.estimate;
       form.replaceWith(h("div", { class: "pl-thanks" }, [
         h("h3", { text: "Thanks, " + (body.first_name || "we have it") + "." }),
-        h("p", { text: "Your estimate of " + money(e.low) + " to " + money(e.high) + " is on its way to your inbox. " + (cfg.company || "We") + " will call within one business day to book a free roof inspection." }),
+        h("p", { text: "We emailed you a copy of your " + money(e.low) + " to " + money(e.high) + " estimate. " + (cfg.company || "We") + " will call within one business day to book a free roof inspection." }),
         cfg.phone ? h("p", { text: "In a hurry? Call " + cfg.phone + "." }) : null,
       ]));
     }

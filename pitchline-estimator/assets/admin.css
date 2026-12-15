@@ -43,7 +43,10 @@
 .pl-lines { width: 100%; border-collapse: collapse; }
 .pl-lines td { padding: 6px 0; border-top: 1px solid #f0f0f1; }
 .pl-lines .pl-total td { border-top: 2px solid #1d2327; font-weight: 700; }
-.pl-form th { width: 220px; }
+.pl-form th { width: 44%; padding-right: 12px; }
+.pl-form input.regular-text { width: 100%; max-width: 100%; }
+.pl-panel { overflow: hidden; }
+.post-type-pitchline_lead #minor-publishing, .post-type-pitchline_lead #misc-publishing-actions { display: none; }
 .pl-input { width: 90px !important; }
 
 @media (max-width: 1100px) { .pl-tiles { grid-template-columns: repeat(2, 1fr); } .pl-grid { grid-template-columns: 1fr; } }
