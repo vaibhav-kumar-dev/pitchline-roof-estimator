@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pitchline: instant roof estimates for WordPress (demo plugin)</title>
+<meta name="description" content="A WordPress plugin that gives homeowners an instant roof replacement price range and sends the roofer a complete lead. Try it in WordPress Playground.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80'%3E%3Crect width='120' height='80' rx='14' fill='%23163d6b'/%3E%3Cpath d='M14 56 L60 20 L106 56' fill='none' stroke='%23ffd447' stroke-width='9' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root { --blue: #163d6b; --blue-2: #1f5290; --chalk: #e9f1fb; --mark: #ffd447; --ink: #1b2430; --muted: #5b6672; --line: #d9dee3; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 400 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: #fff; }
+  a { color: var(--blue-2); }
+  .hero {
+    color: var(--chalk); background-color: var(--blue);
+    background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+    background-size: 22px 22px; padding: 64px 24px 72px;
+  }
+  .wrap { max-width: 1060px; margin: 0 auto; }
+  .hero .wrap { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: center; }
+  .tag { display: inline-block; font-size: 14px; color: var(--mark); margin-bottom: 14px; }
+  h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.04; letter-spacing: -.03em; margin: 0 0 18px; color: #fff; }
+  .hero p { margin: 0 0 26px; max-width: 52ch; font-size: 18px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 14px 20px; border-radius: 10px; font-weight: 700; text-decoration: none; }
+  .btn.main { background: var(--mark); color: #1b2430; }
+  .btn.ghost { color: #fff; box-shadow: inset 0 0 0 2px rgba(233,241,251,.6); }
+  .btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .note { font-size: 14px; opacity: .85; margin-top: 16px !important; }
+  .roof svg { width: 100%; height: auto; display: block; }
+  .roof .line { fill: none; stroke: var(--chalk); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+  .roof .hot { fill: none; stroke: var(--mark); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+  .roof .dim { stroke: var(--mark); stroke-width: 1.5; stroke-dasharray: 5 5; }
+  .roof text { fill: var(--mark); font: 700 15px system-ui, sans-serif; }
+  section.body { padding: 56px 24px; }
+  h2 { font-size: 28px; letter-spacing: -.02em; margin: 0 0 18px; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; display: block; }
+  figcaption { font-size: 14.5px; color: var(--muted); margin-top: 8px; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 48px; }
+  .facts h3 { font-size: 18px; margin: 0 0 6px; }
+  .facts p { margin: 0; color: #36404b; font-size: 16px; }
+  code { background: #eef2f6; padding: 1px 6px; border-radius: 4px; font-size: .92em; }
+  footer { border-top: 1px solid var(--line); padding: 24px; color: var(--muted); font-size: 14.5px; }
+  @media (max-width: 820px) {
+    .hero .wrap, .shots, .facts { grid-template-columns: 1fr; }
+    .hero { padding: 44px 20px 52px; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag">WordPress plugin, demo with made-up data</span>
+      <h1>Roof prices in a minute. Leads with every detail.</h1>
+      <p>Pitchline puts a roof replacement estimator on a roofer's site. Homeowners answer five questions and see a price range right away. The roofer gets the roof size, slope, material, extras and contact details in WordPress, by email and by webhook.</p>
+      <div class="ctas">
+        <a class="btn main" href="https://playground.wordpress.net/?blueprint-url=https://vaibhav-kumar-dev.github.io/pitchline-roof-estimator/blueprint.json">Try the estimator</a>
+        <a class="btn ghost" href="https://playground.wordpress.net/?blueprint-url=https://vaibhav-kumar-dev.github.io/pitchline-roof-estimator/blueprint-admin.json">See the admin side</a>
+      </div>
+      <p class="note">Both links open a real WordPress site in your browser through WordPress Playground. It takes about 20 seconds to start and nothing is installed on your computer.</p>
+    </div>
+    <div class="roof" aria-hidden="true">
+      <svg viewBox="0 0 400 260">
+        <rect x="70" y="150" width="260" height="96" class="line"/>
+        <path d="M40 150 L200 46 L360 150" class="hot"/>
+        <path d="M200 46 L200 150" class="dim"/>
+        <path d="M232 150 L232 132 L262 132" class="line" style="stroke-width:2"/>
+        <text x="212" y="110">7 / 12</text>
+        <text x="96" y="232">2,200 sq ft</text>
+        <path d="M168 246 L168 196 L232 196 L232 246" class="line" style="stroke-width:2"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="body">
+  <div class="wrap">
+    <h2>What it looks like</h2>
+    <div class="shots">
+      <figure><img src="img/estimator.jpg" alt="The estimator on a roofer's page: roof size, slope and material, with the price range in a blue panel" loading="lazy"><figcaption>The estimator. The range updates with every answer.</figcaption></figure>
+      <figure><img src="img/overview.jpg" alt="Pitchline overview in WordPress admin with open pipeline, won work and latest leads" loading="lazy"><figcaption>Overview in WordPress: open pipeline, won work, latest requests.</figcaption></figure>
+      <figure><img src="img/lead.jpg" alt="A lead in WordPress admin with contact details, roof details, the price lines and a status" loading="lazy"><figcaption>Each lead keeps the roof details and the price lines the homeowner saw.</figcaption></figure>
+      <figure><img src="img/rates.jpg" alt="Rates and alerts settings with price per square foot for each material" loading="lazy"><figcaption>The roofer sets their own rates, email alert and webhook.</figcaption></figure>
+    </div>
+
+    <div class="facts">
+      <div><h3>Prices nobody can change</h3><p>The browser shows the live range, then the server works the price out again from clean input before it saves the lead.</p></div>
+      <div><h3>Fits into their tools</h3><p>Email alert plus an optional webhook, so leads can go to Zapier, Make, n8n or a HubSpot workflow.</p></div>
+      <div><h3>Plain WordPress</h3><p>One shortcode, <code>[pitchline_estimator]</code>. Leads use WordPress's own list screen, search and user roles. No other plugins needed.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Built by Vaibhav Kumar. Code on <a href="https://github.com/vaibhav-kumar-dev/pitchline-roof-estimator">GitHub</a>. Summit Ridge Roofing and every lead in the demo are made up.</div>
+</footer>
+</body>
+</html>
